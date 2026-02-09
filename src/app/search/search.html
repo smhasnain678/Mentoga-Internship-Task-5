@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg rounded-3">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Find Weather Forecast</h3>
+          <form class="d-flex" (submit)="onSearch($event)">
+            <input 
+              type="text" 
+              class="form-control form-control-lg me-2" 
+              placeholder="Enter city name..." 
+              [(ngModel)]="cityName" 
+              name="cityName"
+              autocomplete="off">
+            <button 
+              class="btn btn-primary btn-lg px-4" 
+              type="submit"
+              [disabled]="!cityName">
+              Search
+            </button>
+          </form>
+          
+          <!-- Popular Cities Section -->
+          <div class="mt-4">
+            <h5 class="mb-3">Popular Destinations</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <button 
+                *ngFor="let city of popularCities" 
+                class="btn btn-outline-primary btn-sm"
+                (click)="selectCity(city)">
+                {{ city }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

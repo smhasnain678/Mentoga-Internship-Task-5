@@ -1,0 +1,4 @@
+<app-header></app-header>
+<app-search (citySelected)="onCitySelected($event)"></app-search>
+<app-forecast [weatherData]="currentWeather" [forecastData]="forecastWeather" [cityName]="selectedCity" [loading]="isLoading" [error]="errorMessage"></app-forecast>
+<app-footer></app-footer>

@@ -1,0 +1,43 @@
+.weather-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.forecast-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 10px;
+}
+
+.forecast-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.temp-high {
+  font-weight: bold;
+  color: #e74c3c;
+  margin-bottom: 0;
+}
+
+.temp-low {
+  margin-top: 0;
+  color: #3498db;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.shadow-lg {
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+.btn {
+  border-radius: 50px;
+}

@@ -1,0 +1,94 @@
+<div class="container mt-4" *ngIf="weatherData">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-lg rounded-3 mb-4">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">{{ weatherData.name }}, {{ weatherData.sys.country }}</h3>
+          <small>{{ currentDate | date:'fullDate' }}</small>
+        </div>
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <div class="d-flex align-items-center">
+                <img [src]="'https://openweathermap.org/img/w/' + weatherData.weather[0].icon + '.png'" 
+                     [alt]="weatherData.weather[0].description" 
+                     class="weather-icon me-3">
+                <div>
+                  <h2 class="display-4 fw-bold">{{ weatherData.main.temp | number:'1.0-0' }}°C</h2>
+                  <p class="lead">{{ weatherData.weather[0].main }} - {{ weatherData.weather[0].description }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="row text-center">
+                <div class="col-4">
+                  <p class="text-muted">Feels Like</p>
+                  <h5>{{ weatherData.main.feels_like | number:'1.0-0' }}°C</h5>
+                </div>
+                <div class="col-4">
+                  <p class="text-muted">Humidity</p>
+                  <h5>{{ weatherData.main.humidity }}%</h5>
+                </div>
+                <div class="col-4">
+                  <p class="text-muted">Wind</p>
+                  <h5>{{ weatherData.wind.speed }} m/s</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Day Forecast -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <h4 class="mb-3">5-Day Forecast</h4>
+      <div class="row g-3">
+        <div class="col-md-2 col-6" *ngFor="let day of forecastData">
+          <div class="card h-100 text-center forecast-card">
+            <div class="card-body">
+              <h6 class="card-title">{{ day.dt_txt | date:'EEE' }}</h6>
+              <img [src]="'https://openweathermap.org/img/w/' + day.weather[0].icon + '.png'" 
+                   [alt]="day.weather[0].description" 
+                   class="forecast-icon">
+              <p class="temp-high">{{ day.main.temp_max | number:'1.0-0' }}°</p>
+              <p class="temp-low text-muted">{{ day.main.temp_min | number:'1.0-0' }}°</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div class="container mt-4" *ngIf="loading">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-2">Fetching weather data for {{ cityName }}...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Error Message -->
+<div class="container mt-4" *ngIf="error">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="alert alert-danger text-center" role="alert">
+        <h4 class="alert-heading">Oops!</h4>
+        <p>{{ error }}</p>
+        <hr>
+        <p class="mb-0">Please try searching for another city.</p>
+      </div>
+    </div>
+  </div>
+</div>
